@@ -2,7 +2,6 @@ package com.dreamtea.bedder_mod;
 
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.ARGB;
-import net.minecraft.util.Mth;
 import org.joml.Matrix3x2fStack;
 
 
@@ -41,10 +40,10 @@ public class SpamTracker {
     }
 
     public void setSpammedText(Component text){
-        if(spammedText != null && spammedText.contains(text)){
+        if(spammedText != null && spammedText.getString().contains(text.getString())){
             return;
         }
-        if(spammedText != null && !spammedText.contains(text)){
+        if(spammedText != null && !spammedText.getString().contains(text.getString())){
             mode = Mode.NONE;
         }
         spammedText = text;
@@ -52,7 +51,7 @@ public class SpamTracker {
     }
     public float sizeScale(){
         return switch (mode){
-            case BED -> Mth.clamp(1 + (clickCount / 25f), 1, 6f);
+            case BED -> Math.clamp(1 + (clickCount / 25f), 1, 6f);
             case BUILD -> 1f;
             default -> 0;
         };
@@ -69,7 +68,7 @@ public class SpamTracker {
 
     public int xTranslate(){
         return switch (mode){
-            case BED -> Mth.clamp(clickCount / 2, 0, 28);
+            case BED -> Math.clamp(clickCount / 2, 0, 28);
             case BUILD -> 0;
             default -> 0;
         };
@@ -79,7 +78,7 @@ public class SpamTracker {
         switch (mode){
             case BED -> {
                 matrices.scale(sizeScale(), yScale());
-                matrices.translate(xTranslate(), -Mth.clamp(clickCount/25f, 0, 2));
+                matrices.translate(xTranslate(), -Math.clamp(clickCount/25f, 0, 2));
             }
             case BUILD -> {
                 matrices.translate(xTranslate(), -(clickCount));
@@ -88,7 +87,7 @@ public class SpamTracker {
     }
 
     public int getColor(){
-        int scale = Mth.clamp(clickCount, 0, 255);
-        return ARGB.color(255,255 - Mth.clamp(clickCount - 255, 0, 150), 255 - scale, 255 - scale);
+        int scale = Math.clamp(clickCount, 0, 255);
+        return ARGB.color(255,255 - Math.clamp(clickCount - 255, 0, 150), 255 - scale, 255 - scale);
     }
 }

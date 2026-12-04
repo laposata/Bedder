@@ -33,19 +33,17 @@ public abstract class InGameHudMixin {
         int x,
         int y,
         int width,
-        int color,
-        GuiGraphicsExtractor context,
-        DeltaTracker tickCounter
+        int color
     ){
         int drawColor = color;
         if(this.minecraft.player instanceof ISpamClick isc) {
             SpamTracker spam = isc.getClicker();
             spam.setSpammedText(text);
             if(isc.getClicker().active()){
-                spam.matricesTranslate(context.pose());
+                spam.matricesTranslate(instance.pose());
                 drawColor = isc.getClicker().getColor();
             }
         }
-        context.textWithBackdrop(textRenderer, text, x, y, width, drawColor);
+        instance.textWithBackdrop(textRenderer, text, x, y, width, drawColor);
     }
 }
